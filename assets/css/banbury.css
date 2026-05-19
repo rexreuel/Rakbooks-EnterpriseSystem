@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box, .results-box, .order-box {
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input, button {
+    padding: 8px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+button {
+    margin-top: 15px;
+    background: #3f51b5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #303f9f;
+}
+
+.results-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.results-box li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ccc;
+}

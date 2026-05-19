@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="CerebroService"
+ targetNamespace="http://localhost/RAKBooks/suppliers/cerebro"
+ xmlns="http://schemas.xmlsoap.org/wsdl/"
+ xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+ xmlns:tns="http://localhost/RAKBooks/suppliers/cerebro"
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+<!-- Existing Messages -->
+<message name="SearchAllBook_Request">
+ <part name="srchkey" type="xsd:string"/>
+ <part name="cuisine" type="xsd:string"/>
+ <part name="author" type="xsd:string"/>
+ <part name="minPrice" type="xsd:float"/>
+ <part name="maxPrice" type="xsd:float"/>
+</message>
+<message name="SearchAllBook_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="getBookDetails_Request">
+ <part name="bookId" type="xsd:int"/>
+</message>
+<message name="getBookDetails_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="proceedNewRequestBook_Request">
+ <part name="bookid" type="xsd:int"/>
+ <part name="bookQuantity" type="xsd:int"/>
+ <part name="customerid" type="xsd:int"/>
+ <part name="cardNumber" type="xsd:string"/>
+ <part name="address" type="xsd:string"/>
+</message>
+<message name="proceedNewRequestBook_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="cancelReservation_Request">
+ <part name="orderId" type="xsd:int"/>
+ <part name="customerId" type="xsd:int"/>
+</message>
+<message name="cancelReservation_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="confirmOrder_Request">
+ <part name="orderId" type="xsd:int"/>
+ <part name="supplierName" type="xsd:string"/>
+</message>
+<message name="confirmOrder_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<!-- Stock Management Messages -->
+<message name="getBookStock_Request">
+ <part name="bookId" type="xsd:int"/>
+</message>
+<message name="getBookStock_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="updateStock_Request">
+ <part name="bookId" type="xsd:int"/>
+ <part name="newStock" type="xsd:int"/>
+</message>
+<message name="updateStock_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="proceedNewRequestBookWithStock_Request">
+ <part name="bookid" type="xsd:int"/>
+ <part name="quantity" type="xsd:int"/>
+ <part name="customerid" type="xsd:int"/>
+ <part name="cardNumber" type="xsd:string"/>
+ <part name="address" type="xsd:string"/>
+</message>
+<message name="proceedNewRequestBookWithStock_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<!-- Reservation Messages -->
+<message name="createReservation_Request">
+ <part name="bookId" type="xsd:int"/>
+ <part name="customerId" type="xsd:int"/>
+</message>
+<message name="createReservation_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="cancelReservationByCustomer_Request">
+ <part name="reservationId" type="xsd:int"/>
+ <part name="customerId" type="xsd:int"/>
+</message>
+<message name="cancelReservationByCustomer_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="getCustomerReservations_Request">
+ <part name="customerId" type="xsd:int"/>
+</message>
+<message name="getCustomerReservations_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<!-- Rating Messages -->
+<message name="addRating_Request">
+ <part name="bookId" type="xsd:int"/>
+ <part name="customerId" type="xsd:int"/>
+ <part name="rating" type="xsd:int"/>
+ <part name="review" type="xsd:string"/>
+</message>
+<message name="addRating_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="getBookRatings_Request">
+ <part name="bookId" type="xsd:int"/>
+</message>
+<message name="getBookRatings_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<message name="getAverageRating_Request">
+ <part name="bookId" type="xsd:int"/>
+</message>
+<message name="getAverageRating_Response">
+ <part name="xmlResult" type="xsd:string"/>
+</message>
+
+<!-- Port Type -->
+<portType name="CerebroPortType">
+ <operation name="SearchAllBook">
+  <input message="tns:SearchAllBook_Request"/>
+  <output message="tns:SearchAllBook_Response"/>
+ </operation>
+ <operation name="getBookDetails">
+  <input message="tns:getBookDetails_Request"/>
+  <output message="tns:getBookDetails_Response"/>
+ </operation>
+ <operation name="proceedNewRequestBook">
+  <input message="tns:proceedNewRequestBook_Request"/>
+  <output message="tns:proceedNewRequestBook_Response"/>
+ </operation>
+ <operation name="cancelReservation">
+  <input message="tns:cancelReservation_Request"/>
+  <output message="tns:cancelReservation_Response"/>
+ </operation>
+ <operation name="confirmOrder">
+  <input message="tns:confirmOrder_Request"/>
+  <output message="tns:confirmOrder_Response"/>
+ </operation>
+ 
+ <!-- Stock Operations -->
+ <operation name="getBookStock">
+  <input message="tns:getBookStock_Request"/>
+  <output message="tns:getBookStock_Response"/>
+ </operation>
+ <operation name="updateStock">
+  <input message="tns:updateStock_Request"/>
+  <output message="tns:updateStock_Response"/>
+ </operation>
+ <operation name="proceedNewRequestBookWithStock">
+  <input message="tns:proceedNewRequestBookWithStock_Request"/>
+  <output message="tns:proceedNewRequestBookWithStock_Response"/>
+ </operation>
+ 
+ <!-- Reservation Operations -->
+ <operation name="createReservation">
+  <input message="tns:createReservation_Request"/>
+  <output message="tns:createReservation_Response"/>
+ </operation>
+ <operation name="cancelReservationByCustomer">
+  <input message="tns:cancelReservationByCustomer_Request"/>
+  <output message="tns:cancelReservationByCustomer_Response"/>
+ </operation>
+ <operation name="getCustomerReservations">
+  <input message="tns:getCustomerReservations_Request"/>
+  <output message="tns:getCustomerReservations_Response"/>
+ </operation>
+ 
+ <!-- Rating Operations -->
+ <operation name="addRating">
+  <input message="tns:addRating_Request"/>
+  <output message="tns:addRating_Response"/>
+ </operation>
+ <operation name="getBookRatings">
+  <input message="tns:getBookRatings_Request"/>
+  <output message="tns:getBookRatings_Response"/>
+ </operation>
+ <operation name="getAverageRating">
+  <input message="tns:getAverageRating_Request"/>
+  <output message="tns:getAverageRating_Response"/>
+ </operation>
+</portType>
+
+<!-- Binding -->
+<binding name="CerebroBinding" type="tns:CerebroPortType">
+ <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+ 
+ <operation name="SearchAllBook">
+  <soap:operation soapAction="SearchAllBook"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="getBookDetails">
+  <soap:operation soapAction="getBookDetails"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="proceedNewRequestBook">
+  <soap:operation soapAction="proceedNewRequestBook"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="cancelReservation">
+  <soap:operation soapAction="cancelReservation"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="confirmOrder">
+  <soap:operation soapAction="confirmOrder"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ 
+ <!-- Stock Bindings -->
+ <operation name="getBookStock">
+  <soap:operation soapAction="getBookStock"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="updateStock">
+  <soap:operation soapAction="updateStock"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="proceedNewRequestBookWithStock">
+  <soap:operation soapAction="proceedNewRequestBookWithStock"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ 
+ <!-- Reservation Bindings -->
+ <operation name="createReservation">
+  <soap:operation soapAction="createReservation"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="cancelReservationByCustomer">
+  <soap:operation soapAction="cancelReservationByCustomer"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="getCustomerReservations">
+  <soap:operation soapAction="getCustomerReservations"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ 
+ <!-- Rating Bindings -->
+ <operation name="addRating">
+  <soap:operation soapAction="addRating"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="getBookRatings">
+  <soap:operation soapAction="getBookRatings"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+ <operation name="getAverageRating">
+  <soap:operation soapAction="getAverageRating"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+ </operation>
+</binding>
+
+<!-- Service -->
+<service name="CerebroService">
+ <port name="CerebroPort" binding="tns:CerebroBinding">
+  <soap:address location="http://localhost/RAKBooks/suppliers/cerebro/server.php"/>
+ </port>
+</service>
+</definitions>
